@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMA GESTÃO</title>
+
+<style>
+:root {
+  --azul: #14233b;
+  --azul2: #1d304d;
+  --dourado: #d4ad67;
+  --branco: #ffffff;
+  --cinza: #b9c5d5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--azul);
+  color: var(--branco);
+}
+
+header {
+  background: var(--azul);
+  padding: 22px;
+  border-bottom: 1px solid var(--dourado);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  color: var(--dourado);
+  font-size: 27px;
+  font-weight: bold;
+}
+
+header small {
+  display: block;
+  color: white;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+main {
+  max-width: 1300px;
+  margin: auto;
+  padding: 25px;
+}
+
+h2, h3 { color: var(--dourado); }
+
+.resumo, .departamentos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.card, .modulo, .painel {
+  background: var(--azul);
+  border: 1px solid #806b48;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.card strong {
+  display: block;
+  font-size: 24px;
+  margin-top: 10px;
+}
+
+.modulo {
+  color: white;
+  cursor: pointer;
+  text-align: left;
+  min-height: 115px;
+  transition: .2s;
+}
+
+.modulo:hover {
+  border-color: var(--dourado);
+  background: var(--azul2);
+  transform: translateY(-3px);
+}
+
+.modulo .icone {
+  font-size: 25px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.modulo b { color: var(--dourado); }
+
+.modulo small {
+  display: block;
+  margin-top: 7px;
+  color: var(--cinza);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button.acao {
+  background: var(--dourado);
+  color: var(--azul);
+  border: none;
+  border-radius: 7px;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 4px;
+}
+
+button.voltar {
+  background: var(--azul2);
+  border: 1px solid var(--dourado);
+  color: white;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #806b48;
+  border-radius: 7px;
+  background: var(--azul2);
+  color: white;
+  margin: 7px 0;
+}
+
+input::placeholder { color: #b9c5d5; }
+
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 15px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  border-bottom: 1px solid #806b48;
+  padding: 12px;
+  text-align: left;
+  font-size: 13px;
+}
+
+th { color: var(--dourado); }
+
+.oculto { display: none; }
+
+#departamento { margin-top: 20px; }
+
+footer {
+  text-align: center;
+  color: var(--cinza);
+  padding: 25px;
+  font-size: 12px;
+}
+
+@media(max-width: 850px) {
+  .resumo, .departamentos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 480px) {
+  main { padding: 15px; }
+  .formulario { grid-template-columns: 1fr; }
+  header { padding: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="logo">EMA GESTÃO</div>
+    <small>SOLUÇÕES CONTÁBEIS</small>
+  </div>
+  <div>PAINEL ADMINISTRATIVO</div>
+</header>
+
+<main>
+
+<section id="inicio">
+  <h2>Painel principal</h2>
+  <p>Bem-vindo ao sistema de gestão da EMA.</p>
+
+  <div class="resumo">
+    <div class="card">
+      Clientes
+      <strong id="totalClientes">0</strong>
+    </div>
+    <div class="card">
+      Funcionários
+      <strong id="totalFuncionarios">0</strong>
+    </div>
+    <div class="card">
+      Receitas
+      <strong id="receitas">R$ 0,00</strong>
+    </div>
+    <div class="card">
+      Despesas
+      <strong id="despesas">R$ 0,00</strong>
+    </div>
+  </div>
+
+  <h3>Departamentos</h3>
+
+  <div class="departamentos" id="menu"></div>
+</section>
+
+<section id="departamento" class="oculto">
+  <button class="acao voltar" onclick="voltar()">
+    ← Voltar ao painel
+  </button>
+
+  <h2 id="titulo"></h2>
+
+  <div class="painel">
+    <input id="pesquisa"
+      placeholder="Pesquisar registros..."
+      oninput="mostrarRegistros()">
+
+    <div id="campos" class="formulario"></div>
+
+    <button class="acao" onclick="salvar()">
+      + Salvar cadastro
+    </button>
+  </div>
+
+  <div class="painel">
+    <table>
+      <thead id="cabecalho"></thead>
+      <tbody id="registros"></tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  EMA GESTÃO • EMA SOLUÇÕES CONTÁBEIS
+  <br>Versão inicial de demonstração
+</footer>
+
+<script>
+const departamentos = [
+  ["Clientes","👥",["Nome","CPF/CNPJ","Telefone","E-mail","Situação"]],
+  ["Funcionários","🧑‍💼",["Nome","CPF","Cargo","Salário","Situação"]],
+  ["Fornecedores","🏢",["Empresa","CPF/CNPJ","Telefone","E-mail","Serviço"]],
+  ["Financeiro","💰",["Descrição","Tipo","Categoria","Valor","Data"]],
+  ["Folha de pagamento","📋",["Funcionário","Competência","Valor","Data","Situação"]],
+  ["Contratos","📑",["Título","Cliente","Tipo","Início","Situação"]],
+  ["Documentos","📁",["Documento","Categoria","Responsável","Data","Local"]],
+  ["Contas a pagar","📤",["Descrição","Fornecedor","Valor","Vencimento","Situação"]],
+  ["Contas a receber","📥",["Descrição","Cliente","Valor","Vencimento","Situação"]],
+  ["Fluxo de caixa","🔄",[]],
+  ["Relatórios","📊",[]],
+  ["Área do cliente","🖥️",[]],
+  ["Contabilidade","🧮",["Cliente","Obrigação","Competência","Prazo","Situação"]],
+  ["Configurações","⚙️",[]]
+];
+
+let atual = null;
+
+function chave(nome) {
+  return "ema_" + nome;
+}
+
+function ler(nome) {
+  return JSON.parse(localStorage.getItem(chave(nome)) || "[]");
+}
+
+function gravar(nome, dados) {
+  localStorage.setItem(chave(nome), JSON.stringify(dados));
+}
+
+function criarMenu() {
+  const menu = document.getElementById("menu");
+
+  departamentos.forEach((d, i) => {
+    const botao = document.createElement("button");
+    botao.className = "modulo";
+    botao.innerHTML =
+      `<span class="icone">${d[1]}</span>
+       <b>${d[0]}</b>
+       <small>Acessar departamento</small>`;
+    botao.onclick = () => abrir(i);
+    menu.appendChild(botao);
+  });
+}
+
+function abrir(i) {
+  atual = departamentos[i];
+
+  document.getElementById("inicio").classList.add("oculto");
+  document.getElementById("departamento").classList.remove("oculto");
+  document.getElementById("titulo").textContent = atual[0];
+  document.getElementById("pesquisa").value = "";
+
+  if (atual[2].length === 0) {
+    document.getElementById("campos").innerHTML = "";
+    document.getElementById("cabecalho").innerHTML = "";
+    document.getElementById("registros").innerHTML =
+      "<tr><td>Área reservada para desenvolvimento.</td></tr>";
+    return;
+  }
+
+  document.getElementById("campos").innerHTML =
+    atual[2].map((campo, i) =>
+      `<input id="campo${i}" placeholder="${campo}">`
+    ).join("");
+
+  document.getElementById("cabecalho").innerHTML =
+    "<tr>" +
+    atual[2].map(c => `<th>${c}</th>`).join("") +
+    "<th>Ação</th></tr>";
+
+  mostrarRegistros();
+}
+
+function salvar() {
+  const valores = atual[2].map((_, i) =>
+    document.getElementById("campo" + i).value.trim()
+  );
+
+  if (valores.some(v => !v)) {
+    alert("Preencha todos os campos.");
+    return;
+  }
+
+  const dados = ler(atual[0]);
+  dados.push(valores);
+  gravar(atual[0], dados);
+
+  atual[2].forEach((_, i) => {
+    document.getElementById("campo" + i).value = "";
+  });
+
+  mostrarRegistros();
+  atualizarResumo();
+  alert("Cadastro salvo com sucesso!");
+}
+
+function mostrarRegistros() {
+  if (!atual || !atual[2].length) return;
+
+  const dados = ler(atual[0]);
+  const busca = document.getElementById("pesquisa")
+    .value.toLowerCase();
+
+  const filtrados = dados
+    .map((registro, indice) => ({registro, indice}))
+    .filter(item =>
+      item.registro.join(" ").toLowerCase().includes(busca)
+    );
+
+  document.getElementById("registros").innerHTML =
+    filtrados.map(item =>
+      `<tr>
+        ${item.registro.map(v =>
+          `<td>${escapar(v)}</td>`
+        ).join("")}
+        <td>
+          <button class="acao"
+            onclick="excluir(${item.indice})">
+            Excluir
+          </button>
+        </td>
+      </tr>`
+    ).join("") ||
+    `<tr><td colspan="${atual[2].length + 1}">
+      Nenhum registro encontrado.
+    </td></tr>`;
+}
+
+function escapar(valor) {
+  return String(valor).replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+function excluir(indice) {
+  if (!confirm("Deseja excluir este registro?")) return;
+
+  const dados = ler(atual[0]);
+  dados.splice(indice, 1);
+  gravar(atual[0], dados);
+  mostrarRegistros();
+  atualizarResumo();
+}
+
+function voltar() {
+  document.getElementById("departamento").classList.add("oculto");
+  document.getElementById("inicio").classList.remove("oculto");
+  atualizarResumo();
+}
+
+function atualizarResumo() {
+  document.getElementById("totalClientes").textContent =
+    ler("Clientes").length;
+
+  document.getElementById("totalFuncionarios").textContent =
+    ler("Funcionários").length;
+
+  const financeiros = ler("Financeiro");
+
+  let receita = 0;
+  let despesa = 0;
+
+  financeiros.forEach(registro => {
+    const valor = Number(
+      String(registro[3]).replace(",", ".")
+    ) || 0;
+
+    if (registro[1].toLowerCase() === "receita") {
+      receita += valor;
+    }
+
+    if (registro[1].toLowerCase() === "despesa") {
+      despesa += valor;
+    }
+  });
+
+  const formatar = v =>
+    v.toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL"
+    });
+
+  document.getElementById("receitas").textContent =
+    formatar(receita);
+
+  document.getElementById("despesas").textContent =
+    formatar(despesa);
+}
+
+criarMenu();
+atualizarResumo();
+</script>
+
+</body>
+</html>
